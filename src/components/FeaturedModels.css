@@ -1,0 +1,239 @@
+.featured-models {
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.models-carousel-container {
+  position: relative;
+  padding: 40px 0;
+}
+
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(10px);
+}
+
+.carousel-nav:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #080808;
+  box-shadow: 0 4px 20px rgba(201, 169, 98, 0.3);
+}
+
+.carousel-nav-prev {
+  left: 20px;
+}
+
+.carousel-nav-next {
+  right: 20px;
+}
+
+.models-swiper {
+  padding: 40px 0 60px;
+}
+
+.models-swiper .swiper-slide {
+  width: 400px;
+  max-width: 90vw;
+}
+
+.models-swiper .swiper-pagination-bullet {
+  background: var(--text-muted);
+  opacity: 1;
+}
+
+.models-swiper .swiper-pagination-bullet-active {
+  background: var(--accent-primary);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.model-slide {
+  transition: transform 0.5s ease;
+}
+
+.model-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.model-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(201, 169, 98, 0.1);
+}
+
+.model-image-container {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.model-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.model-card:hover .model-image-container img {
+  transform: scale(1.05);
+}
+
+.model-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.model-content {
+  padding: 24px;
+}
+
+.model-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--accent-gradient);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.model-name {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.model-tagline {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.model-specs {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+}
+
+.spec-item {
+  flex: 1;
+  text-align: center;
+}
+
+.spec-value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.spec-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.model-price {
+  font-size: 1rem;
+  color: var(--accent-primary);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.model-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.model-actions .btn {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+}
+
+.model-details {
+  margin-top: 40px;
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+}
+
+.model-details-content h4 {
+  margin-bottom: 24px;
+  color: var(--accent-primary);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.detail-item {
+  text-align: center;
+  padding: 20px;
+  background: var(--bg-glass);
+  border-radius: 12px;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.detail-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .carousel-nav {
+    display: none;
+  }
+
+  .models-swiper .swiper-slide {
+    width: 320px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-actions {
+    flex-direction: column;
+  }
+}

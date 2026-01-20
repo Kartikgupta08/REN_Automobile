@@ -1,0 +1,274 @@
+.specs-section {
+  background: var(--bg-primary);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.spec-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 32px;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.spec-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-normal);
+}
+
+.spec-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+}
+
+.spec-card:hover::before {
+  transform: scaleX(1);
+}
+
+.spec-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--accent-gradient);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #080808;
+  margin-bottom: 20px;
+}
+
+.spec-content {
+  margin-bottom: 16px;
+}
+
+.spec-number {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.number-value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.number-unit {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.spec-name {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.spec-bar {
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.spec-bar-fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 2px;
+}
+
+/* Highlight Banner */
+.highlight-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+
+.highlight-content {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.highlight-text h3 {
+  margin-bottom: 16px;
+}
+
+.highlight-text p {
+  margin-bottom: 32px;
+}
+
+.highlight-stats {
+  display: flex;
+  gap: 40px;
+}
+
+.highlight-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.h-stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  line-height: 1;
+}
+
+.h-stat-unit {
+  font-size: 1rem;
+  color: var(--accent-primary);
+}
+
+.h-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+.highlight-image {
+  position: relative;
+  min-height: 300px;
+}
+
+.highlight-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Comparison Section */
+.comparison-section {
+  padding: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+}
+
+.comparison-section h4 {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.comparison-grid {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.comparison-item {
+  margin-bottom: 24px;
+}
+
+.comparison-header {
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.comparison-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comp-bar {
+  display: grid;
+  grid-template-columns: 100px 1fr 80px;
+  align-items: center;
+  gap: 16px;
+}
+
+.comp-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.comp-bar-track {
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.comp-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.comp-bar-fill.ren {
+  background: var(--accent-gradient);
+}
+
+.comp-bar-fill.avg {
+  background: var(--text-muted);
+}
+
+.comp-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  .specs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-content {
+    padding: 32px;
+  }
+
+  .highlight-image {
+    min-height: 200px;
+  }
+
+  .highlight-stats {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .comp-bar {
+    grid-template-columns: 80px 1fr 60px;
+  }
+}
